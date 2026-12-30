@@ -1,233 +1,213 @@
 # Big Nukes
 
-A mod for [Horizon](https://github.com/horizon-rust/horizon) (Minecraft: Java Edition 26.3 in Rust). Bombs whose
-shockwave rolls across the land, from a demolition charge to the Sunbreaker, which leaves a hole through the bedrock.
-Mine uranium, enrich it, assemble the bombs, set them off by fuse, keypad, remote, missile or bomber, then fight the
-radiation they leave or wait it out in a bunker.
+**Nuclear bombs whose shockwaves roll across the land — from a demolition charge to the Sunbreaker, which tears a hole straight through bedrock.**
+A native mod for [Horizon](https://playhorizon.dev) (Minecraft: Java Edition 26.4.1 in Rust).
 
 ![A mushroom cloud rising beside the setting sun over a scorched horizon](docs/images/cloud-sunset.jpg)
 
-> **One file:** install `big_nukes_native` on the launcher's Mods page and press Build. Its textures, models, sounds,
-> text and recipes come inside it, so no separate content mod is needed.
+## Features
 
-## How to play
-
-1. **Mine uranium.** Uranium ore lies below y=16, in stone and deepslate. An iron pickaxe or better gets raw uranium.
-2. **Enrich it** in a centrifuge: raw uranium in the upper slot, fuel in the lower one.
-3. **Assemble** the parts and the bombs on the assembly table: put a recipe's parts anywhere in its grid and press
-   Assemble.
-4. **Place** a bomb and right-click it with a detonator.
-5. **Set it off**, and be far away: at least 400 blocks from an atomic bomb.
+- **Four tiers of explosives**: Demolition Charge, Tactical Warhead, Atomic Bomb, and the multiblock **Sunbreaker** (radius up to 1000 blocks, breaking bedrock into the void).
+- **Physical blast waves & visuals**: visible far beyond render distance — flash, rising fireball and mushroom cloud, and a dust shockwave rolling out at 50 blocks/s with delayed sound and camera shake. Chain-detonates other bombs and finishes unloaded chunks as they load.
+- **Multiple delivery & detonation methods**: fuse, PIN keypad, cross-dimension remote receiver, underground missile silo with live follow-camera, and high-altitude strike bomber.
+- **Uranium processing & assembly**: mine uranium ore, enrich it in a centrifuge, and assemble parts on the assembly table.
+- **Radiation & decontamination**: persistent fallout zones, Geiger counter, Hazmat suit, Anti-Rad, Iodine Tablets, and fuel-powered Decontaminators that cleanse radiation and restore grass.
+- **Bunkers & sealed rooms**: Reinforced Concrete, Armored Concrete, multilayer Lead Shield + Blast Damper walls, Hermetic Doors, Fuel Generators, Air Filters, Bunker Lamps, and Rations.
+- **In-game guide & localization**: craft the **Big Nukes Guide** (or run `/bignukes guide`) for recipes and chapters in English and Russian.
+- **Single-file distribution**: textures, models, sounds, text, and recipes are bundled inside `big_nukes_native`.
 
 ![The atomic bomb, the tactical warhead, the demolition charge, the centrifuge, the assembly table and the decontaminator in a row](docs/images/bombs.jpg)
 
-The **Big Nukes Guide** tells all of this in the game, chapter by chapter, with the recipes. Craft it from a book and a
-raw uranium, or type `/bignukes guide`.
+## Installing
 
-## Bombs
+### Via Horizon Launcher (recommended)
 
-| Bomb | Radius | What it leaves |
+1. Open the **Horizon Launcher** (or browse [playhorizon.dev/mods](https://playhorizon.dev/mods)).
+2. Go to the **Mods** page for your instance and search for **Big Nukes**.
+3. Click **Install**, enable it, and let the launcher build the native mod for your instance.
+
+### Manual `.hmod` install
+
+1. Download the latest `.hmod` package from [Releases](https://github.com/horizon-rust/big-nukes/releases).
+2. Place the `.hmod` file into your instance's `horizon-native-mods/` folder (open the game folder from the launcher's instance menu).
+3. Enable the mod in the launcher (or add `mod.big_nukes_native:true` to `horizon-mods.txt`) and launch so the launcher compiles it against your Horizon build.
+
+> [!NOTE]
+> Every player needs the mod installed. Because Big Nukes is a native mod, it targets a pinned Horizon revision (see `compatibility.json` and `mixins/big_nukes_native/horizon-mixin.toml`) and runs with your account's permissions.
+
+## Usage, Recipes & Commands
+
+### Getting started
+
+1. **Mine uranium** below `y=16` in stone or deepslate using an iron pickaxe or better.
+2. **Enrich it** in a **Centrifuge** (raw uranium in the top slot, fuel in the bottom).
+3. **Assemble** components and bombs on the **Assembly Table** (place parts anywhere in the grid and click Assemble).
+4. **Place** a bomb and right-click it with a detonator.
+5. **Detonate** and get clear (at least 400 blocks from an Atomic Bomb).
+
+Craft the **Big Nukes Guide** (Book + Raw Uranium) or run `/bignukes guide` for in-game documentation.
+
+### Bombs
+
+| Bomb | Radius | Effect |
 |---|---|---|
-| Demolition Charge | 16 | A crater, no radiation. It takes only a fuse detonator |
-| Tactical Warhead | 50 | A crater, scorched ground and weak radiation that fades away |
-| Atomic Bomb | 250 | A wasteland and a zone that stays radioactive |
-| Sunbreaker | 600 to 1000 | Built where it stands. At 1000 it breaks through the bedrock and leaves a hole into the void |
-
-A blast is seen from far beyond your render distance: a flash, a fireball rising into a mushroom cloud, and a ring of
-dust rolling out at 50 blocks a second. The sound and the shaking come with the front, not with the flash. Behind the
-front, the core is a crater; further out the plants, the glass and the water are gone and the ground is ash, with
-fires; at the edge the glass breaks and the leaves fall. Creatures die in the core and are hurt less the further out
-they are.
-
-A blast's wave sets off every bomb it reaches. Chunks that aren't loaded when the wave passes are finished when they
-load.
+| Demolition Charge | 16 | Crater, no radiation; fuse detonator only |
+| Tactical Warhead | 50 | Crater, scorched ground, weak radiation that decays away |
+| Atomic Bomb | 250 | Wasteland and persistent radioactive zone |
+| Sunbreaker | 600–1000 | Built in-world; at radius 1000 breaks through bedrock into the void |
 
 ![A tactical warhead's cloud over its fresh crater on a cape, fires on the ring of ash, debris in the air](docs/images/crater-cloud.jpg)
 
 ![The same crater a few minutes later: the bowl, the scorched ring and the sea running in](docs/images/crater.jpg)
 
-## Detonators
+### Detonators
 
-- **Fuse:** light the bomb with flint and steel and run. You have 4 seconds.
-- **Keypad:** right-click the bomb with an empty hand. The first code you type, 3 to 8 digits, becomes its code. The
-  right code sets it off in 5 seconds; three wrong ones lock the keypad for 30 seconds.
-- **Receiver:** right-click the bomb with a remote to link them. The remote's tooltip names its bomb. Aim at the sky and
-  right-click, from any distance, even from another dimension. Aimed at a block, the remote does nothing.
+- **Fuse**: light with flint and steel (4-second fuse; burns only while its chunk is loaded).
+- **Keypad**: right-click with an empty hand to set a 3–8 digit PIN. The right code triggers a 5-second countdown; three wrong attempts lock it for 30 seconds.
+- **Receiver + Remote**: right-click the bomb with a Remote to link them, then aim at the sky and right-click from any distance or dimension.
 
-## Missile and bomber
+### Missile silo & bomber
 
-**Missile.** Build a shaft: a launch pad at the bottom, at least 6 blocks of air over it, and a silo hatch on top with
-open sky above. Put a missile and a tactical warhead or an atomic bomb in the pad's two slots. Place a launch console
-within 8 blocks of the pad and right-click it. Type the target's X and Z and a code of 3 to 8 digits; Tab moves between
-the fields, Enter launches. The code of the console's first launch becomes its code, and three wrong codes lock it for
-30 seconds. The target is 100 to 4096 blocks away.
-
-After a 5 second countdown the hatch opens and the missile climbs out in smoke. A camera follows it for the one who
-launched; the Camera button turns it off. The missile goes off on its target, even far from any player.
+- **Missile**: place a **Launch Pad** at the bottom of a shaft with at least 6 blocks of air above it and a **Silo Hatch** at the top under open sky. Load a Missile and a Tactical Warhead or Atomic Bomb into the pad, place a **Launch Console** within 8 blocks, enter target X/Z (100–4096 blocks away) and a 3–8 digit code (`Tab` switches fields, `Enter` launches). A 5-second countdown opens the hatch and a follow-camera tracks the missile (toggle with the Camera button).
+- **Bomber**: place a **Strike Beacon** and right-click it with a Tactical Warhead or Atomic Bomb. After 30 seconds a bomber flies over at 120 blocks up and drops the payload (break the beacon early to recover the bomb).
 
 ![A missile climbing out of its silo in smoke, the open hatch and the launch console beside it](docs/images/silo.jpg)
 
-**Bomber.** Place a strike beacon and right-click it with a tactical warhead or an atomic bomb. 30 seconds later a
-bomber flies over, 120 blocks up, and drops the bomb on the beacon. Break the beacon before the drop to get the bomb
-back.
+### The Sunbreaker
 
-## The Sunbreaker
-
-The largest bomb is built in the world:
+Build the Sunbreaker in-world:
 
 1. Place the **Sunbreaker Core**.
-2. Close it in 26 **Implosion Shells**: the 3×3×3 cube round it.
-3. Wrap those in 98 **Neutron Reflectors**: the surface of the 5×5×5 cube.
+2. Surround it with 26 **Implosion Shells** (a full 3×3×3 cube around the core — gives radius 600; required to detonate).
+3. Wrap the outside with up to 98 **Neutron Reflectors** (the 5×5×5 shell — scales radius up to 1000).
 
-A whole shell gives radius 600, and each reflector adds its share, up to 1000. Without a whole shell it doesn't go off.
-It is read when it goes off, so a broken part makes it weaker.
-
-Right-click any of its blocks to reach the core: it takes any detonator, and with an empty hand it tells you its shell,
-its reflector and its radius. Its fuse burns 15 seconds, with an alarm over the last 5. You won't outrun radius 1000 on
-foot. Missiles and bombers can't carry it. Sneak to place a block against it.
+Right-click any block of the structure to attach a detonator or inspect its shell, reflector count, and radius (sneak to place blocks against it). Its fuse burns for 15 seconds with an alarm over the last 5. Missiles and bombers cannot carry it.
 
 ![The Sunbreaker cut open: its core inside the implosion shell, inside the neutron reflectors](docs/images/sunbreaker.jpg)
 
-## Radiation
+### Radiation & decontamination
 
-The tactical warhead and the larger bombs leave a radioactive zone, a fifth wider than the blast. Inside it your dose
-builds up:
+Tactical Warheads and larger bombs leave radioactive zones (20% wider than the blast):
 
-| Dose | What happens |
+| Dose | Effect |
 |---|---|
 | 100 rad | Weak and hungry |
 | 300 rad | Sick |
 | 600 rad | Very sick |
 | 1000 rad | Death |
 
-Out of the zone the dose falls by half a rad a second. Mobs in the zone are hurt too, and the air there is a greenish
-fog. A tactical warhead's zone halves every 10 minutes and goes; a larger one halves every 40 minutes and never quite
-goes.
+Outside a zone, dose decays by 0.5 rad/s. Tactical Warhead zones halve every 10 minutes and fade out; larger zones halve every 40 minutes.
 
-- **Geiger Counter:** hold it to hear the radiation and read the background and your dose.
-- **Hazmat suit:** the full suit keeps 95% out (helmet 25%, jacket 30%, pants 25%, boots 15%). It wears down while you
-  are in a zone.
-- **Anti-Rad:** drink it to take 300 rad off your dose.
-- **Iodine Tablets:** eat one before you go in. For 5 minutes half the radiation is kept out, with the suit or without
-  it. Another tablet makes it 5 minutes again.
-- **Shelter:** where the open sky can't be seen, under ground or under a roof, the background is halved.
+- **Geiger Counter**: hold to hear clicks and read background radiation and dose.
+- **Hazmat Suit**: blocks 95% of radiation when complete (helmet 25%, jacket 30%, pants 25%, boots 15%); wears down in zones.
+- **Anti-Rad**: removes 300 rad from your dose.
+- **Iodine Tablets**: halves incoming radiation for 5 minutes (stacks with Hazmat).
+- **Shelter**: being underground or under a roof halves background radiation.
+- **Decontaminator**: burns furnace fuel 4× faster to expand a clean zone (up to radius 48, turning ash back to grass; stays clean once fuel runs out). Supports hoppers.
 
-### The decontaminator
-
-Put any furnace fuel in it. It burns it 4 times as fast as a furnace, and while it burns its circle grows a block every
-2 seconds, up to 48. Inside, the background falls to nothing (it comes back over 8 blocks past the edge), and the ash on
-open ground turns back to grass. What it cleaned stays clean without fuel and after the block is broken, but a new blast
-brings the radiation back. Hoppers bring fuel.
-
-## The bunker
-
-A wall the wave can't hold cracks first, then breaks, and a cracked wall holds half. Under the crater's floor the wave
-touches nothing, and a roof that holds keeps the blast off whoever is under it.
+### Bunkers
 
 ![A bunker of armored concrete dug into a cliff, its hermetic door at the end of a gravel path](docs/images/bunker-outside.jpg)
 
-| Wall | Holds |
+| Wall | Withstands |
 |---|---|
-| Reinforced Concrete | A demolition charge anywhere, a tactical warhead at the edge of its crater |
-| Armored Concrete | An atomic bomb away from the center of its crater |
-| Multilayer wall | A Sunbreaker away from its center |
+| Reinforced Concrete | Demolition Charge anywhere; Tactical Warhead at crater edge |
+| Armored Concrete | Atomic Bomb away from crater centre |
+| Multilayer wall | Sunbreaker away from crater centre |
 
-A **multilayer wall** is four blocks in a row out from the blast: concrete (reinforced or armored), a **Lead Shield**,
-a **Blast Damper** and concrete again. A roof laid in that order from the top down counts too. A lead shield or a damper
-alone is weak. TNT and creepers can't break any of these walls.
+A **multilayer wall** is four blocks deep from the blast side: Concrete (Reinforced or Armored) → **Lead Shield** → **Blast Damper** → Concrete (works for roofs top-down too). TNT and creepers cannot break bunker walls.
 
-- **Hermetic Door:** holds the blast like armored concrete. It opens by hand or with redstone.
-- **Fuel Generator:** burns furnace fuel twice as long as a furnace and powers the air filters and lamps within 16
-  blocks.
-- **Air Filter:** a powered filter goes round its room every 5 seconds. Shut by walls and closed doors, with up to 4096
-  blocks of air and no gap to the sky or to the open air outside, the room is sealed and lets in only 5% of the
-  radiation. An open door unseals it.
-- **Bunker Lamp:** shines while a burning generator is within 16 blocks.
-- **Ration:** filling and eaten fast, for the long wait.
+- **Hermetic Door**: matches Armored Concrete resistance; opens by hand or redstone.
+- **Fuel Generator**: burns fuel 2× longer than a furnace; powers Air Filters and Bunker Lamps within 16 blocks.
+- **Air Filter**: scans enclosed rooms (up to 4096 air blocks, sealed from open sky and air-passing blocks) every 5 seconds to block 95% of radiation.
+- **Bunker Lamp** & **Ration**: powered bunker lighting and fast-eating food.
 
 ![Inside a bunker: lamps lit by the generators, air filters, a decontaminator, beds and supplies](docs/images/bunker-inside.jpg)
 
-## Recipes
+### Crafting recipes
 
-**On a crafting table:**
+**Crafting table:**
 
-- **Centrifuge:** a furnace, five iron ingots, glass and two redstone.
-- **Assembly Table:** a crafting table ringed with eight iron ingots.
-- **Big Nukes Guide:** a book and a raw uranium.
-- **Fuse Detonator:** an iron ingot between two gunpowder, string above and below.
-- **Keypad Detonator:** three stone buttons, five iron ingots and redstone.
-- **Receiver Detonator:** a redstone torch, five iron ingots and redstone.
-- **Remote Detonator:** an ender pearl, four iron ingots, a stone button and redstone.
-- **Geiger Counter:** six iron ingots, glass, redstone and a raw uranium.
-- **Hazmat suit:** yellow wool in the shape of armour; the helmet has a glass pane.
-- **Anti-Rad:** a glass bottle, a golden carrot and redstone.
-- **Iodine Tablets** (2): three dried kelp and sugar.
-- **Launch Pad:** four blocks of iron, four obsidian and a block of redstone.
-- **Silo Hatch:** eight iron trapdoors round redstone.
-- **Launch Console:** five iron ingots, a glass pane, two redstone and a comparator.
+- **Centrifuge**: 1 Furnace, 5 Iron Ingots, 1 Glass, 2 Redstone.
+- **Assembly Table**: 1 Crafting Table ringed with 8 Iron Ingots.
+- **Big Nukes Guide**: 1 Book + 1 Raw Uranium.
+- **Fuse Detonator**: 1 Iron Ingot between 2 Gunpowder, String above and below.
+- **Keypad Detonator**: 3 Stone Buttons, 5 Iron Ingots, 1 Redstone.
+- **Receiver Detonator**: 1 Redstone Torch, 5 Iron Ingots, 1 Redstone.
+- **Remote Detonator**: 1 Ender Pearl, 4 Iron Ingots, 1 Stone Button, 1 Redstone.
+- **Geiger Counter**: 6 Iron Ingots, 1 Glass, 1 Redstone, 1 Raw Uranium.
+- **Hazmat Suit**: Yellow Wool in standard armour shapes (helmet uses a Glass Pane).
+- **Anti-Rad**: 1 Glass Bottle, 1 Golden Carrot, 1 Redstone.
+- **Iodine Tablets (2)**: 3 Dried Kelp + 1 Sugar.
+- **Launch Pad**: 4 Blocks of Iron, 4 Obsidian, 1 Block of Redstone.
+- **Silo Hatch**: 8 Iron Trapdoors around 1 Redstone.
+- **Launch Console**: 5 Iron Ingots, 1 Glass Pane, 2 Redstone, 1 Comparator.
 
-**On the assembly table**, the parts anywhere in the grid:
+**Assembly Table** (shapeless):
 
-| Makes | From |
+| Output | Ingredients |
 |---|---|
-| Nuclear Charge | 1 enriched uranium, 4 TNT |
-| Bomb Casing | 4 blocks of iron, 4 redstone |
-| Demolition Charge | 4 TNT, 4 iron ingots, 1 redstone |
-| Tactical Warhead | 1 nuclear charge, 1 bomb casing, 6 iron ingots, 1 redstone |
-| Atomic Bomb | 4 nuclear charges, 4 bomb casings, 1 block of redstone |
-| Missile | 2 bomb casings, 3 blocks of iron, 4 blaze powder |
-| Strike Beacon | 4 iron ingots, 4 redstone, 1 compass |
-| Sunbreaker Core | 4 weapons-grade uranium, 4 nuclear charges, 1 block of diamond |
-| Implosion Shell | 4 TNT, 2 blocks of iron, 2 redstone |
-| Neutron Reflector (4) | 4 blocks of iron, 1 enriched uranium |
-| Decontaminator | 4 blocks of iron, 2 water buckets, 1 sponge, 2 redstone |
-| Reinforced Concrete (4) | 4 gray concrete, 4 iron ingots, 1 gravel |
-| Armored Concrete (4) | 4 reinforced concrete, 4 blocks of iron, 1 netherite ingot |
-| Lead Shield (4) | 4 iron ingots, 4 clay balls, 1 enriched uranium |
-| Blast Damper (4) | 4 white wool, 2 slimeballs, 2 iron ingots |
-| Hermetic Door | 6 armored concrete, 2 blocks of iron, 1 redstone |
-| Fuel Generator | 4 blocks of iron, 1 furnace, 2 redstone, 2 copper ingots |
-| Air Filter | 4 iron ingots, 2 coal, 2 paper, 1 enriched uranium |
-| Bunker Lamp (4) | 1 block of copper, 2 glowstone, 1 redstone |
-| Ration (4) | 2 raw beef, 2 potatoes, 1 iron ingot |
+| Nuclear Charge | 1 Enriched Uranium, 4 TNT |
+| Bomb Casing | 4 Blocks of Iron, 4 Redstone |
+| Demolition Charge | 4 TNT, 4 Iron Ingots, 1 Redstone |
+| Tactical Warhead | 1 Nuclear Charge, 1 Bomb Casing, 6 Iron Ingots, 1 Redstone |
+| Atomic Bomb | 4 Nuclear Charges, 4 Bomb Casings, 1 Block of Redstone |
+| Missile | 2 Bomb Casings, 3 Blocks of Iron, 4 Blaze Powder |
+| Strike Beacon | 4 Iron Ingots, 4 Redstone, 1 Compass |
+| Sunbreaker Core | 4 Weapons-Grade Uranium, 4 Nuclear Charges, 1 Block of Diamond |
+| Implosion Shell | 4 TNT, 2 Blocks of Iron, 2 Redstone |
+| Neutron Reflector (4) | 4 Blocks of Iron, 1 Enriched Uranium |
+| Decontaminator | 4 Blocks of Iron, 2 Water Buckets, 1 Sponge, 2 Redstone |
+| Reinforced Concrete (4) | 4 Gray Concrete, 4 Iron Ingots, 1 Gravel |
+| Armored Concrete (4) | 4 Reinforced Concrete, 4 Blocks of Iron, 1 Netherite Ingot |
+| Lead Shield (4) | 4 Iron Ingots, 4 Clay Balls, 1 Enriched Uranium |
+| Blast Damper (4) | 4 White Wool, 2 Slimeballs, 2 Iron Ingots |
+| Hermetic Door | 6 Armored Concrete, 2 Blocks of Iron, 1 Redstone |
+| Fuel Generator | 4 Blocks of Iron, 1 Furnace, 2 Redstone, 2 Copper Ingots |
+| Air Filter | 4 Iron Ingots, 2 Coal, 2 Paper, 1 Enriched Uranium |
+| Bunker Lamp (4) | 1 Block of Copper, 2 Glowstone, 1 Redstone |
+| Ration (4) | 2 Raw Beef, 2 Potatoes, 1 Iron Ingot |
 
-**In the centrifuge:** one raw uranium makes one enriched uranium in 20 seconds; four enriched uranium make one
-weapons-grade uranium in 60 seconds. Hoppers feed it and empty it, as they do a furnace.
+**Centrifuge**: 1 Raw Uranium → 1 Enriched Uranium (20 s); 4 Enriched Uranium → 1 Weapons-Grade Uranium (60 s). Hopper-compatible.
 
-## On a server
+### Commands
 
-Operators have two commands:
-
-| Command | What it does |
+| Command | Description |
 |---|---|
-| `/bignukes blast <radius> [x y z]` | Sets off a blast of radius 8 to 1024, where you stand or at x y z |
-| `/bignukes maxpower` | Shows the largest blast this world allows |
-| `/bignukes maxpower <16\|50\|250\|1000\|1024>` | Sets it |
+| `/bignukes guide` | Open the Big Nukes Guide (any player) |
+| `/bignukes blast <radius> [x y z]` | Trigger a blast of radius 8–1024 at your position or coordinates (operators) |
+| `/bignukes maxpower` | Show the world's maximum allowed blast radius (operators) |
+| `/bignukes maxpower <16\|50\|250\|1000\|1024>` | Set the world's maximum blast radius (operators; stored in `<world>/horizon-big-nukes/waves.json`) |
 
-No blast over the limit goes off, the command's own included, and a bomb, a missile or a bomber says why. The limit
-starts at 1024, which allows everything. Each world keeps it in `horizon-big-nukes/waves.json`, in the world's folder.
-Anyone can type `/bignukes guide`.
+### Good to know
 
-## Good to know
+- Blasts work in the Overworld, the Nether (craters stop beneath the Nether roof), and the End.
+- A remote detonates an unloaded Sunbreaker using the radius its core last read; approach a newly built Sunbreaker once before remote-detonating it.
+- All art and sounds are original; no Minecraft code or assets are included.
 
-- Every player needs the mod. It runs with your account's permissions, as every native mod does.
-- It is pinned to Horizon Nightly 2026-11-07 (6560641).
-- It is made for single player and play with friends: anyone can set off a bomb anywhere.
-- The ground past your render distance is changed when its chunks load; the cloud and the ring are seen from any
-  distance.
-- A lit fuse burns only while its chunk is loaded.
-- The crater stops under the Nether's roof. Blasts work in the Overworld, the Nether and the End, not in other
-  dimensions.
-- Only an opening to the open sky unseals a filter's room: a glass window in a wall doesn't, but a skylight does, and so
-  does a gap filled with something that lets air through (a fence, a pane, iron bars, a torch, leaves). A room that
-  reaches a chunk not loaded isn't sealed.
-- A remote sets off a Sunbreaker whose chunk isn't loaded with the radius its core last read. One never read refuses:
-  come near it once.
-- A blast hurts as an ordinary explosion.
+## Building from source
 
-The text is in English and Russian, following the game's language. All the art and sounds are original, and no
-Minecraft code or assets are included.
+Install `cargo-horizon-mod` from the Horizon SDK:
 
-## License
+```sh
+cargo install --locked --git https://github.com/horizon-rust/horizon cargo-horizon-mod
+```
 
-MIT
+Run the pure-Rust rule/WGSL tests, type-check against Horizon, or package the mod (Linux or WSL):
+
+```sh
+cargo test                # Run core rules and WGSL shader validation tests
+tools/build.sh check      # Apply the native bundle to Horizon and run cargo check
+tools/build.sh package    # Build content/ (.hmod) and package the native mod into dist/
+```
+
+Asset generators (`tools/make_textures.py`, `tools/make_sounds.py`, `tools/make_assets.py`, `tools/make_icon.py`) and end-to-end test scripts live in `tools/`.
+
+## License & Links
+
+Licensed under the [MIT License](LICENSE).
+
+- [Horizon Website](https://playhorizon.dev)
+- [Horizon Mods Registry](https://playhorizon.dev/mods)
+- [Horizon on GitHub](https://github.com/horizon-rust/horizon)
+- [Big Nukes Releases](https://github.com/horizon-rust/big-nukes/releases)
